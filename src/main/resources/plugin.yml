@@ -3,17 +3,17 @@ version: 1.2.0
 main: com.jogandobem.phantomreward.PhantomRewardPlugin
 api-version: '1.21'
 author: tiasgs
-description: Standalone phantom protection unlocked through a vanilla advancement.
+description: Proteção contra phantoms liberada por uma conquista do Minecraft.
 
 commands:
   phantoms:
-    description: Toggle personal phantom protection after Two Birds, One Arrow.
+    description: Ativa ou desativa sua proteção contra phantoms.
     usage: /phantoms
 
 permissions:
   phantomreward.use:
-    description: Allows players to use /phantoms.
+    description: Permite usar o comando /phantoms.
     default: true
   phantomreward.admin:
-    description: Allows /phantoms reload.
+    description: Permite recarregar as configurações do plugin.
     default: op

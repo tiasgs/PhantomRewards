@@ -1,71 +1,65 @@
 # PhantomReward
 
-**A lightweight Paper plugin that lets players disable phantoms after earning the vanilla "Two Birds, One Arrow" advancement.**
+Plugin para Paper que permite ao jogador desativar os phantoms depois de concluir a conquista **Dois Pássaros, Uma Flechada**.
 
-PhantomReward is a small, standalone plugin. It has no dependency on TBase, PlaceholderAPI, Vault, or any other plugin.
+## Como funciona
 
-## Features
+1. O jogador conclui a conquista `minecraft:adventure/two_birds_one_arrow`.
+2. O comando `/phantoms` é liberado para esse jogador.
+3. Ao usar o comando, os phantoms deixam de perseguir e causar dano ao jogador.
+4. O jogador pode usar o comando novamente para permitir que os phantoms apareçam normalmente.
 
-- Unlock `/phantoms` after completing `minecraft:adventure/two_birds_one_arrow`.
-- Toggle phantom protection individually.
-- Prevent protected players from being targeted or damaged by phantoms.
-- Cancel phantom spawns when every nearby player is protected.
-- Remove nearby phantoms already targeting a player when protection is enabled.
-- Persist each player's setting across restarts.
-- Configurable messages in Portuguese, English, Spanish, and German.
-- Simple configuration and reload command.
+Quando todos os jogadores próximos estiverem protegidos, o plugin também impede o surgimento de novos phantoms naquela área.
 
-## Requirements
+## Requisitos
 
-- Paper 1.21 or newer.
-- Java 21 or newer.
+1. Paper 1.21 ou superior.
+2. Java 21 ou superior.
 
-No other plugins are required.
+Não é necessário instalar outros plugins.
 
-## Installation
+## Instalação
 
-1. Download the latest `PhantomReward` JAR from the Releases page.
-2. Put it in the server's `plugins` folder.
-3. Start or restart the server.
-4. Configure `plugins/PhantomReward/config.yml` if desired.
+1. Baixe o arquivo JAR na página de versões.
+2. Coloque o arquivo na pasta `plugins` do servidor.
+3. Inicie o servidor.
+4. Edite `plugins/PhantomReward/config.yml` se quiser alterar as configurações.
 
-## Commands
+## Comandos
 
-| Command | Description | Permission |
-|---|---|---|
-| `/phantoms` | Toggle your phantom protection after unlocking it. | `phantomreward.use` |
-| `/phantoms reload` | Reload the configuration. | `phantomreward.admin` |
-| `/phantoms lang <pt\|en\|es\|de>` | Change the server's default language. | `phantomreward.admin` |
+1. `/phantoms` ativa ou desativa a proteção contra phantoms. Permissão: `phantomreward.use`.
+2. `/phantoms reload` recarrega as configurações. Permissão: `phantomreward.admin`.
 
-## Configuration
+## Configuração
 
 ```yaml
 settings:
-  language: "en"
   clear-radius: 64
   spawn-check-radius: 96
+
+messages:
+  prefix: "&8[&5Phantoms&8] &7"
+  player-only: "&cEste comando só pode ser usado por jogadores."
+  no-permission: "&cVocê não tem permissão para usar este comando."
+  locked: "&cVocê precisa concluir a conquista &fDois Pássaros, Uma Flechada &cpara usar este comando."
+  unlocked: "&aVocê liberou o comando &f/phantoms&a."
+  disabled: "&aOs phantoms foram desativados para você."
+  enabled: "&eOs phantoms podem voltar a aparecer para você."
+  reloaded: "&aConfigurações recarregadas."
 ```
 
-Available languages: `pt`, `en`, `es`, `de`.
+As preferências dos jogadores ficam salvas em `plugins/PhantomReward/data.yml`.
 
-All player-facing messages can be edited in the `messages` section of `config.yml`.
+## Compilação
 
-Player preferences are stored in `plugins/PhantomReward/data.yml`.
-
-## Building from source
-
-Requires JDK 21 and Maven.
+É necessário ter o JDK 21 e o Maven instalados.
 
 ```bash
 mvn clean package
 ```
 
-The compiled JAR will be available in `target/`.
+O arquivo compilado ficará na pasta `target`.
 
-## Contributing
+## Licença
 
-Bug reports and pull requests are welcome. When reporting a bug, include the Paper version, Java version, relevant server log, and steps to reproduce it.
-
-## License
-
-PhantomReward is distributed under the MIT License. See [LICENSE](LICENSE).
+Este projeto é distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE).

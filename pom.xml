@@ -6,11 +6,11 @@
 
     <groupId>com.tiasgs</groupId>
     <artifactId>PhantomReward</artifactId>
-    <version>1.2.0</version>
+    <version>1.2.1</version>
     <packaging>jar</packaging>
 
     <name>PhantomReward</name>
-    <description>Standalone phantom protection unlocked through a vanilla advancement.</description>
+    <description>Plugin para desativar phantoms após concluir uma conquista do Minecraft.</description>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>

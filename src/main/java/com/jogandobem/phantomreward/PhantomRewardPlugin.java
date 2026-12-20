@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 
@@ -51,7 +50,7 @@ public final class PhantomRewardPlugin extends JavaPlugin implements Listener, C
         requiredAdvancement = Bukkit.getAdvancement(REQUIRED_ADVANCEMENT);
 
         if (requiredAdvancement == null) {
-            getLogger().warning("Advancement not found: " + REQUIRED_ADVANCEMENT);
+            getLogger().warning("A conquista não foi encontrada: " + REQUIRED_ADVANCEMENT);
         }
 
         if (getCommand("phantoms") != null) {
@@ -60,7 +59,7 @@ public final class PhantomRewardPlugin extends JavaPlugin implements Listener, C
         }
 
         Bukkit.getPluginManager().registerEvents(this, this);
-        getLogger().info("PhantomReward enabled.");
+        getLogger().info("PhantomReward ativado.");
     }
 
     @Override
@@ -79,27 +78,6 @@ public final class PhantomRewardPlugin extends JavaPlugin implements Listener, C
             loadData();
             requiredAdvancement = Bukkit.getAdvancement(REQUIRED_ADVANCEMENT);
             send(sender, "reloaded");
-            return true;
-        }
-
-        if (args.length > 0 && args[0].equalsIgnoreCase("lang")) {
-            if (!sender.hasPermission("phantomreward.admin")) {
-                sender.sendMessage(color("&8[&5Phantoms&8] &7&cVocê não tem permissão!"));
-                return true;
-            }
-            if (args.length < 2) {
-                sender.sendMessage(color("&8[&5Phantoms&8] &7&cUso: /phantoms lang <pt|en|es|de>"));
-                return true;
-            }
-            String lang = args[1].toLowerCase(Locale.ROOT);
-            if (!java.util.List.of("pt", "en", "es", "de").contains(lang)) {
-                sender.sendMessage(color("&8[&5Phantoms&8] &7&cIdioma inválido! Use &fpt, en, es &cou &fde&c."));
-                return true;
-            }
-            getConfig().set("settings.language", lang);
-            saveConfig();
-            reloadConfig();
-            sender.sendMessage(color("&8[&5Phantoms&8] &7&aIdioma global do plugin definido para &f" + lang + "&a."));
             return true;
         }
 
@@ -141,15 +119,7 @@ public final class PhantomRewardPlugin extends JavaPlugin implements Listener, C
             if ("reload".startsWith(args[0].toLowerCase())) {
                 options.add("reload");
             }
-            if ("lang".startsWith(args[0].toLowerCase())) {
-                options.add("lang");
-            }
             return options;
-        }
-        if (args.length == 2 && args[0].equalsIgnoreCase("lang") && sender.hasPermission("phantomreward.admin")) {
-            return List.of("pt", "en", "es", "de").stream()
-                    .filter(l -> l.startsWith(args[1].toLowerCase(Locale.ROOT)))
-                    .toList();
         }
         return Collections.emptyList();
     }
@@ -246,7 +216,7 @@ public final class PhantomRewardPlugin extends JavaPlugin implements Listener, C
             try {
                 dataFile.createNewFile();
             } catch (IOException exception) {
-                getLogger().warning("Could not create data.yml: " + exception.getMessage());
+                getLogger().warning("Não foi possível criar data.yml: " + exception.getMessage());
             }
         }
 
@@ -274,41 +244,25 @@ public final class PhantomRewardPlugin extends JavaPlugin implements Listener, C
         try {
             data.save(dataFile);
         } catch (IOException exception) {
-            getLogger().warning("Could not save data.yml: " + exception.getMessage());
+            getLogger().warning("Não foi possível salvar data.yml: " + exception.getMessage());
         }
     }
 
     private void send(CommandSender sender, String path) {
-        String language = resolveLanguage(sender);
-        String prefix = color(getMessage(language, "prefix"));
-        String message = getMessage(language, path);
+        String prefix = color(getMessage("prefix"));
+        String message = getMessage(path);
         if (message.isBlank()) {
             return;
         }
         sender.sendMessage(prefix + color(message));
     }
 
-    private String resolveLanguage(CommandSender sender) {
-        return getConfig().getString("settings.language", "pt").toLowerCase(Locale.ROOT);
-    }
-
-    private String getMessage(String language, String path) {
-        String message = getConfig().getString("messages." + language + "." + path);
-        if (message != null) {
-            return message;
+    private String getMessage(String path) {
+        String message = getConfig().getString("messages." + path);
+        if (message == null) {
+            message = getConfig().getString("messages.pt." + path, "");
         }
-
-        message = getConfig().getString("messages." + path);
-        if (message != null) {
-            return message;
-        }
-
-        message = getConfig().getString("messages.en." + path);
-        if (message != null) {
-            return message;
-        }
-
-        return "";
+        return message;
     }
 
     @SuppressWarnings("deprecation")
