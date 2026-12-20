@@ -1,0 +1,42 @@
+settings:
+  language: "en"
+  clear-radius: 64
+  spawn-check-radius: 96
+
+messages:
+  pt:
+    prefix: "&8[&5Phantoms&8] &7"
+    player-only: "&cEste comando so pode ser usado por jogadores."
+    no-permission: "&cSem permissao."
+    locked: "&cTens de desbloquear a conquista &fTwo Birds, One Arrow &cpara usar este comando."
+    unlocked: "&aDesbloqueaste o comando &f/phantoms&a."
+    disabled: "&aOs phantoms foram desligados para ti."
+    enabled: "&eOs phantoms voltaram a aparecer para ti."
+    reloaded: "&aPhantomReward recarregado."
+  en:
+    prefix: "&8[&5Phantoms&8] &7"
+    player-only: "&cThis command can only be used by players."
+    no-permission: "&cYou do not have permission."
+    locked: "&cYou must unlock the &fTwo Birds, One Arrow &cadvancement to use this command."
+    unlocked: "&aYou unlocked the &f/phantoms &acommand."
+    disabled: "&aPhantoms have been disabled for you."
+    enabled: "&ePhantoms can appear for you again."
+    reloaded: "&aPhantomReward reloaded."
+  es:
+    prefix: "&8[&5Phantoms&8] &7"
+    player-only: "&cEste comando solo puede ser usado por jugadores."
+    no-permission: "&cNo tienes permiso."
+    locked: "&cDebes desbloquear el logro &fTwo Birds, One Arrow &cpara usar este comando."
+    unlocked: "&aHas desbloqueado el comando &f/phantoms&a."
+    disabled: "&aLos phantoms han sido desactivados para ti."
+    enabled: "&eLos phantoms pueden aparecer para ti otra vez."
+    reloaded: "&aPhantomReward recargado."
+  de:
+    prefix: "&8[&5Phantoms&8] &7"
+    player-only: "&cDieser Befehl kann nur von Spielern benutzt werden."
+    no-permission: "&cDu hast keine Berechtigung."
+    locked: "&cDu musst den Fortschritt &fTwo Birds, One Arrow &cfreischalten, um diesen Befehl zu benutzen."
+    unlocked: "&aDu hast den Befehl &f/phantoms &afreigeschaltet."
+    disabled: "&aPhantoms wurden fuer dich deaktiviert."
+    enabled: "&ePhantoms koennen wieder fuer dich erscheinen."
+    reloaded: "&aPhantomReward neu geladen."

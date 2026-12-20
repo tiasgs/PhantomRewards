@@ -1,0 +1,19 @@
+name: PhantomReward
+version: 1.2.0
+main: com.jogandobem.phantomreward.PhantomRewardPlugin
+api-version: '1.21'
+author: tiasgs
+description: Standalone phantom protection unlocked through a vanilla advancement.
+
+commands:
+  phantoms:
+    description: Toggle personal phantom protection after Two Birds, One Arrow.
+    usage: /phantoms
+
+permissions:
+  phantomreward.use:
+    description: Allows players to use /phantoms.
+    default: true
+  phantomreward.admin:
+    description: Allows /phantoms reload.
+    default: op
