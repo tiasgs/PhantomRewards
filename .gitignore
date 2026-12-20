@@ -1,4 +1,9 @@
 target/
+build/
+out/
+dist/
+*.class
+*.jar
 .idea/
 .vscode/
 *.iml
